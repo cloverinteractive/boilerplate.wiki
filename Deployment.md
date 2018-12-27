@@ -117,3 +117,96 @@ docker-compose up # spins up your app and the proxy server
 You should now be able to visit your web app via port 80.
 
 ## Github Pages
+
+This is a pretty basic deployment were only the client code is compiled, but without a server to serve your html we need to install
+a webpack plugin to use an html template for this, also keep in mind that for routing to work if you have multiple pages you'll need
+to use `<HashRouter />` take a quick look [here](https://reacttraining.com/react-router/web/api/HashRouter).
+
+First let's start by installing one dependency:
+
+```sh
+npm install -D html-webpack-plugin@latest
+```
+
+Then we'll need to create an html template for our github page so under `src/gh-pages.html` save:
+
+```html
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="vendors.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="vendors.js"></script>
+  </head>
+  <body>
+    <div id="app">
+    </div>
+    <script src="bundle.js"></script>
+  </body>
+</html>
+```
+
+Now to get to the meat of this we'll need github pages webpack recipe, this will be basically identical to the client's production
+recipe and given that the webpack recipes are nothing more than objects we can import we can make use of node modules to extend the
+production config, save the following to `config/webpack/gh-pages.js`:
+
+```javascript
+const path = require('path');
+const production = require('./production');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const bundlePath = path.join(__dirname, '../../gh-pages');
+
+const plugins =  production.plugins.concat([
+  new HtmlWebpackPlugin({
+    template: path.resolve(__dirname, '../../src/gh-pages.html'),
+  }),
+]);
+
+const output = Object.assign(production.output, { path: bundlePath });
+
+module.exports =  Object.assign(production, { output, plugins });
+```
+
+You can see that we've only injected `html-webpack-plugin` and changed the output dir, everything else intact.
+
+Lastly we'll add a new environment to our `webpack.client.js`, adding environments is actually really simple here's how:
+
+```javascript
+const prodConfig = require('./config/webpack/production');
+const devConfig = require('./config/webpack/development');
+const ghPages = require('./config/webpack/gh-pages');
+
+const PRODUCTION = 'production';
+const GH_PAGES = 'gh-pages';
+
+const reduceEnv = function(environment) {
+  switch(environment) {
+    case PRODUCTION:
+      return prodConfig;
+
+    case GH_PAGES:
+      return ghPages;
+
+    default:
+      devConfig;
+  }
+};
+
+module.exports = reduceEnv(process.env.NODE_ENV);
+```
+
+The moment of truth, we compile our gh-pages bundle like this:
+
+```sh
+NODE_ENV=gh-pages npx webpack --config webpack.client.js
+```
+
+You can put this in the `scripts` section of `package.json` for faster access if you like.
+
+Now it's just a matter of using `git subtree` to push your bundled code to gh-pages:
+
+```sh
+git add gh-pages && git commit -m "My gh-pages commit"
+git subtree push --prefix gh-pages origin gh-pages
+```
