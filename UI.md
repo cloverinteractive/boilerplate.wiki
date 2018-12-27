@@ -1,5 +1,3 @@
-# UI
-
 The boilerplate comes with [Semantic UI](https://semantic-ui.com/) pre-packaged mainly because we think it's got a nice look and good React library, that said you're not forced to use it or even keep it, in this entry we'll go over how to install a couple of alternatives in hopes that you can get to work faster.
 
 Before moving on we'll assume this is a fresh installation and that you are sitting in the project's base directory.
