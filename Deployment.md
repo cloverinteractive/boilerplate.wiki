@@ -118,9 +118,9 @@ You should now be able to visit your web app via port 80.
 
 ## Github Pages
 
-This is a pretty basic deployment were only the client code is compiled, but without a server to serve your html we need to install
-a webpack plugin to use an html template for this, also keep in mind that for routing to work if you have multiple pages you'll need
-to use `<HashRouter />` take a quick look [here](https://reacttraining.com/react-router/web/api/HashRouter).
+Github pages don't have support for a backend server, for such instances, only the client code is needed. In order to do so, we need to install a webpack plugin that uses an html template. 
+
+Keep in mind that for routing to work with multiple pages you'll need to use `<HashRouter />`. You can obtain more information [here](https://reacttraining.com/react-router/web/api/HashRouter) (HashRouter API Docs @ reacttraining.com).
 
 First let's start by installing one dependency:
 
