@@ -1,1 +1,1 @@
-This Wiki is under MIT licence, you can find the complete License here: https://raw.githubusercontent.com/cloverinteractive/boilerplate/master/LICENSE
+This Wiki is under MIT licence, you can find the complete License here:[LICENSE](https://raw.githubusercontent.com/cloverinteractive/boilerplate/master/LICENSE)
