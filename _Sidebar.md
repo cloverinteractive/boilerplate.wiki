@@ -1,6 +1,11 @@
+* [Home](Home)
 * [Deployment](Deployment)
   * [Setting up Nginx](Deployment#setting-up-a-proxy-with-nginx)
   * [Via PM2](Deployment#deployment-via-pm2)
   * [Docker](Deployment#Docker)
   * [Github Pages](Deployment#github-pages)
-  
+* [UI](UI)
+  * [Removing Semantic UI](UI#removing-semantic-ui)
+  * [Bootstrap](UI#bootstrap)
+  * [Material-UI](UI#material-ui)
+  * [Font Awesome](UI#font-awesome)
