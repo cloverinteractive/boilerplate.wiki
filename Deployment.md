@@ -189,7 +189,7 @@ const reduceEnv = function(environment) {
       return ghPages;
 
     default:
-      devConfig;
+      return devConfig;
   }
 };
 
